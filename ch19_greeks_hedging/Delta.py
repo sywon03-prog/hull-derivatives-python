@@ -1,9 +1,10 @@
 import numpy as np
 from scipy.stats import norm
 from bs import d1_d2
+from inputs import get_inputs
 
 #df / dS
-def Delta(S, K, r, sigma, T, q, option_type) :
+def Delta(S, K, r, sigma, T, q = 0, option_type = "call") :
     d1, d2 = d1_d2(S, K, r, sigma, T, q)
     if (option_type == "call") :
         Delta = norm.cdf(d1) * np.exp(- q * T) 
@@ -14,6 +15,8 @@ def Delta(S, K, r, sigma, T, q, option_type) :
 
 
 if __name__ == "__main__":
-    # Hull 19장 예제
-    S, K, r, q, sigma, T = 49, 50, 0.05, 0.0, 0.20, 20 / 52
-    print(f"delta  = {Delta(S, K, r, sigma, T, q, option_type="call"):.3f}   (책: 0.522)")
+    # 기본값은 Hull 19장 예제 (책: 콜 0.522)
+    params = get_inputs(S = 49, K = 50, r = 0.05, sigma = 0.20, T = 20 / 52, q = 0)
+    print(f"call delta  = {Delta(**params, option_type = "call"):.3f}")
+    print(f"put delta   = {Delta(**params, option_type = "put"):.3f}")
+

@@ -4,7 +4,7 @@
 ## Monte Carlo Simulation
 ![Monte Carlo Simulation](figures/monte_carlo.png)
 
-$S = 50$ , $r = 0.05$ , $q = 0.01$ , $\sigma = 0.3$ , $K = 50$ , $\Delta t = 0.01$ , $N = 50$ , $T = 0.5$ 인 기초변수의 다양한 경로
+$S = 50$ , $r = 0.05$ , $q = 0.01$ , $\sigma = 0.3$ , $K = 50$ , $\Delta t = 0.01$ , $n = 50$ , $T = 0.5$ 인 기초변수의 다양한 경로
 
 ### Stock Price Path
 

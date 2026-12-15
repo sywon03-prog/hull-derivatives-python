@@ -1,11 +1,12 @@
 import numpy as np
 import math 
+from inputs import get_inputs
 
-def binomial(S, K, r, sigma, T, n,option_type = "call"):
+def binomial(S, K, r, sigma, T, q = 0, option_type = "call", n = 1000):
     dt = T / n
     u = np.exp(sigma * np.sqrt(dt))
     d = np.exp(-sigma * np.sqrt(dt))
-    p = (np.exp(r*dt) - d) / (u - d)
+    p = (np.exp((r - q)*dt) - d) / (u - d)
     expected_value  = 0
     j = 0
     if option_type == "call":
@@ -24,11 +25,11 @@ def binomial(S, K, r, sigma, T, n,option_type = "call"):
         return f
 
 
-def binomial_backward(S, K, r, sigma, T, n,option_type = "call"):
+def binomial_backward(S, K, r, sigma, T, q = 0, option_type = "call", n = 1000):
     dt = T / n
     u = np.exp(sigma * np.sqrt(dt))
     d = np.exp(-sigma * np.sqrt(dt))
-    p = (np.exp(r*dt) - d) / (u - d)
+    p = (np.exp((r - q)*dt) - d) / (u - d)
     disc = np.exp(-r * dt)
     j = np.arange(n,-1,-1)
     ST = S * (u**(j)) * (d**(n-j))
@@ -53,15 +54,20 @@ def binomial_backward(S, K, r, sigma, T, n,option_type = "call"):
         return value[0]
 
 
-def put_call_parity(S,K,r,T) :
-    p = binomial_backward(S=42, K=40, r=0.10, sigma=0.20, T=0.5, n = 1000,option_type="put")
-    c = binomial_backward(S=42, K=40, r=0.10, sigma=0.20, T=0.5, n = 1000,option_type="call")
-    return np.isclose(c - p, S - K * np.exp(-r * T))
+def put_call_parity(S, K, r, sigma, T, q = 0, n = 1000) :
+    p = binomial_backward(S, K, r, sigma, T, q, option_type = "put", n = n)
+    c = binomial_backward(S, K, r, sigma, T, q, option_type = "call", n = n)
+    return np.isclose(c - p, S*np.exp(-q * T) - K * np.exp(-r * T))
 
 if __name__ == "__main__":
-    # Hull 15장 예제 입력 (S=42, K=40, r=10%, sigma=20%, T=0.5)
-    price = binomial(S=42, K=40, r=0.10, sigma=0.20, T=0.5, n = 1000,option_type="call")
+    # 기본값은 Hull 15장 예제 입력 (S=42, K=40, r=10%, sigma=20%, T=0.5)
+    params = get_inputs(S = 42, K = 40, r = 0.10, sigma = 0.20, T = 0.5, q = 0, n = 1000)
+    price = binomial(**params, option_type = "call")
     print(f"다기간 이항모형 콜 가격: {price:.4f}")
-    price = binomial_backward(S=42, K=40, r=0.10, sigma=0.20, T=0.5, n = 1000,option_type="call")
+    price = binomial_backward(**params, option_type = "call")
     print(f"다기간 이항모형 콜 가격(역순 계산): {price:.4f}")
-    print(f"풋 - 콜 패리티 검증 : {put_call_parity(S=42, K=40, r=0.10, T = 0.5)}")
+    price = binomial_backward(**params, option_type = "put")
+    print(f"다기간 이항모형 풋 가격(역순 계산): {price:.4f}")
+    price = binomial_backward(**params, option_type = "american_put")
+    print(f"다기간 이항모형 아메리칸 풋 가격(역순 계산): {price:.4f}")
+    print(f"풋 - 콜 패리티 검증 : {put_call_parity(**params)}")

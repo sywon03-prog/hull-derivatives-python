@@ -32,8 +32,8 @@ def bs_put_graph(S, K, r, sigma, T, option_type):
 def binomial_vs_black_scholes(S, K, r, sigma, T, option_type) :
     hist_bi = []
     for i in range(1,201,1) :
-        hist_bi.append(binomial_backward(S, K, r, sigma, T,i, option_type))
-    bs_price = black_scholes(S, K, r, sigma, T, option_type)
+        hist_bi.append(binomial_backward(S, K, r, sigma, T, option_type = option_type, n = i))
+    bs_price = black_scholes(S, K, r, sigma, T, option_type = option_type)
     return hist_bi, bs_price
 
 bc_hist, bc_intrinsic, bc_Lowest = bs_call_graph(S=42, K=40, r=0.10, sigma=0.20, T=0.5, option_type="call")
