@@ -13,7 +13,7 @@ picked = list(data["expiry"].unique())
 #무위험 수익률
 r = 0.04
 
-# 풋-콜 패리티로 만기별 q 역산 (정제 전, 등가격에 가장 가까운 콜, 풋 한 쌍으로 구함. hull에서 나온 방법)
+# 풋-콜 패리티로 만기별 q 역산 (정제 전, 등가격에 가장 가까운 콜, 풋 한 쌍으로 구함.)
 calls = data[data["type"] == "call"][["expiry", "T", "strike", "mid"]]
 puts = data[data["type"] == "put"][["expiry", "T", "strike", "mid"]]
 pairs = calls.merge(puts, on=["expiry", "T", "strike"], suffixes=("_c", "_p"))
