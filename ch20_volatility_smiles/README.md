@@ -27,6 +27,8 @@ $$
 
 - q를 시장가격과 Put-Call Parity를 통해 역산하여 구했다. 콜과 풋의 내재변동성이 같아지도록 하려면 Black Scholes의 $c - p$ 가 시장의 $c - p$ 와 같아야 하는데, 임의로 정한 q로는 둘이 어긋나기 때문이다.
 
+- q를 구할때 등가격에 가장 가까운 콜, 풋 한 쌍을 썼다. 행사가격 구간별로 q를 구해보니 등가격 근처에서 값이 가장 일정했기 때문이다.
+
 ## Volatility Smile
 ![Volatility Smile](figures/volatility_smiles.png)
 

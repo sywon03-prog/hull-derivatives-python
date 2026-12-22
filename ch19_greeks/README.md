@@ -34,7 +34,7 @@ $$
 ![Gamma](figures/gamma.png)
 
 $$
-\Gamma = \frac{N'(d_1)\, e^{-qT}}{S \sigma \sqrt{T}}
+\Gamma = \frac{N'(d_1)\thinspace e^{-qT}}{S \sigma \sqrt{T}}
 $$
 
 - 주가 그래프 : Gamma는 Delta를 한번 더 기초자산(주가)가격으로 미분한 값이다. 따라서 Delta가 급격히 상승하는 등가격 주위에서, Gamma의 값도 급격히 증가했다가 등가격일때를 기준으로 다시 내려온다. 
