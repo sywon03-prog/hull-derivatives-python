@@ -1,7 +1,7 @@
 # hull-derivatives-python
 
 John C. Hull 『Options, Futures, and Other Derivatives』를 읽으며
-각 장의 내용을 파이썬으로 구현하고, 교재 예제 값으로 검증한 기록.
+각 장의 내용을 파이썬으로 구현한 기록.
 
 ## Contents
 

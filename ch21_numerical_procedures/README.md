@@ -11,13 +11,13 @@ $S = 50$ , $r = 0.05$ , $q = 0.01$ , $\sigma = 0.3$ , $K = 50$ , $\Delta t = 0.0
 - 위험중립 가정하에 기초변수 S가 기하 브라운 운동을 따른다고 가정하였다. 옵션 가격은 기초변수의 실제 기대수익률과 무관하므로, 기대수익률 자리에 무위험이자율 r(배당수익률이 있으면 $r - q$ )을 넣어 계산한다.
 
 $$
-dS = (r - q)S\,dt + \sigma S\,dz
+dS = (r - q)S\thinspace dt + \sigma S\thinspace dz
 $$
 
 - 이 식에 이토 정리를 적용하면 $\ln S$ 의 과정이 나온다.
 
 $$
-d\ln S = \left(r - q - \frac{\sigma^2}{2}\right)dt + \sigma\,dz
+d\ln S = \left(r - q - \frac{\sigma^2}{2}\right)dt + \sigma\thinspace dz
 $$
 
 - 이 식을 이산화하여 이전 단계의 가격으로 다음 단계의 가격을 구하였다. 매 $\Delta t$ 마다 표준편차 1, 평균 0인 표준정규분포를 따르는 난수를 추출하여 변동시켰다.
